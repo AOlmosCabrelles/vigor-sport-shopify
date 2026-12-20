@@ -32,6 +32,7 @@
         data-porcentaje="{{ section.settings.porcentaje }}"
       >
         <div>
+          {%- if section.settings.etiqueta != blank -%}<span class="vigor-calc__etiqueta">{{ section.settings.etiqueta }}</span>{%- endif -%}
           <h2 class="h3">{{ section.settings.heading }}</h2>
           <p>{{ section.settings.text }}</p>
           <div class="vigor-calc__campos">
@@ -125,6 +126,7 @@
   "tag": "section",
   "class": "vigor-calculadora-section",
   "settings": [
+    { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "Calculadora", "info": "Texto pequeño encima del título. Vacío = sin etiqueta." },
     { "type": "text", "id": "heading", "label": "Título", "default": "¿Cuánta proteína necesitas?" },
     { "type": "textarea", "id": "text", "label": "Texto", "default": "Calcula tu necesidad diaria orientativa según tu peso y tu objetivo." },
     { "type": "header", "content": "Datos del producto" },

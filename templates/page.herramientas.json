@@ -113,6 +113,7 @@
     "vigor_calculadora": {
       "type": "vigor-calculadora",
       "settings": {
+        "etiqueta": "Calculadora",
         "heading": "¿Cuánta proteína necesitas?",
         "text": "Calcula tu necesidad diaria orientativa según tu peso y tu objetivo.",
         "proteina_por_dosis": 27,
