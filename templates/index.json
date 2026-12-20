@@ -467,7 +467,7 @@
       "settings": {
         "heading": "Packs con descuento",
         "subheading": "Llévate los tres y ahorra. Elige el sabor o tamaño de cada producto.",
-        "nota": "El descuento se aplica solo en el carrito cuando están todos los productos del pack.",
+        "nota": "El precio del pack ya incluye el descuento.",
         "ancla": "packs",
         "padding": 56
       }
@@ -559,6 +559,7 @@
     "vigor_objetivos",
     "vigor_cuestionario",
     "product_list_fa6P9H",
+    "vigor_packs",
     "vigor_rutina",
     "vigor_imagen_texto",
     "vigor_faq",

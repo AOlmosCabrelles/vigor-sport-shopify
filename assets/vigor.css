@@ -385,6 +385,8 @@ html:has(.vigor-tools-hero) { scroll-behavior: smooth; }
 .vigor-pack { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 24px 24px; border-radius: 4px; background: var(--vigor-suave); border: 1px solid var(--vigor-borde); border-top: 6px solid var(--vigor-acento); }
 .vigor-pack__sello { position: absolute; top: -14px; right: 16px; padding: 6px 12px; font-family: var(--vigor-display); font-size: 1.1rem; letter-spacing: 0.04em; color: #0B0B0B; background: var(--vigor-acento); transform: skewX(-10deg); }
 .vigor-pack__titulo { margin: 0; font-size: 1.5rem; text-transform: uppercase; }
+.vigor-pack__enlace { color: inherit; text-decoration: none; }
+.vigor-pack__enlace:hover { color: var(--vigor-acento); }
 .vigor-pack__texto { margin: 0; opacity: 0.8; }
 .vigor-pack__form { display: flex; flex-direction: column; gap: 16px; flex: 1; }
 .vigor-pack__productos { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
