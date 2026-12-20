@@ -50,8 +50,9 @@ cabecera de colección (foto de fondo), página de categorías (`/collections`),
 (`templates/page.herramientas.json`, desde el 14/11/2026: cuestionario + calculadoras de proteína,
 creatina, calorías y macros, hidratación y cafeína + Tu día + dudas), pie propio con
 créditos, **sección Packs** (`vigor-packs` + snippet `vigor-pack`, desde el 20/12/2026: lee los
-metaobjetos `pack` del admin y añade los productos sueltos al carrito; el descuento lo pone la app
-privada), **barra de envío gratis en el carrito** (importe en *Configuración del tema → Vigor · Tienda*).
+metaobjetos `pack` del admin; cada pack es un producto "Pack …" (bundle de Shopify con el descuento
+ya en el precio) que crea una tarea del repositorio privado, y la tarjeta añade al carrito la
+variante elegida; sin productos-pack la sección no se ve), **barra de envío gratis en el carrito** (importe en *Configuración del tema → Vigor · Tienda*).
 
 Archivos **originales de Horizon modificados** (revisar si se actualiza Horizon): lista en el
 README de la rama `tema-horizon`.
@@ -77,13 +78,14 @@ README de la rama `tema-horizon`.
 Se permiten **apps propias sin servidor** (Shopify Functions + tareas con GitHub Actions). Todo lo que
 toca credenciales o datos del negocio vive en el repositorio **privado**
 `AOlmosCabrelles/vigor-sport-gestion` (diseño, decisiones y estado en su `docs/CONTEXTO.md`):
-informe diario de stock, lotes y caducidad (solo para el vendedor), y la regla de descuento de los
-packs.
+informe diario de stock, lotes y caducidad (solo para el vendedor), y la tarea que crea los
+productos-pack.
 
 Estado al 14/11/2026 (detalle en el `docs/CONTEXTO.md` privado): app propia, informe diario,
 lotes con fecha de consumo preferente, lote de cada pedido (sale en el albarán) y salidas manuales
-**funcionando en la tienda**. Packs (20/12/2026): sección del tema subida y la parte privada hecha; falta que el propietario los
-ponga en marcha. Siguiente: **regalo automático**.
+**funcionando en la tienda**. Packs (20/12/2026): rehechos como productos-pack (la regla de
+descuento propia necesita Shopify Plus); sección del tema subida y parte privada hecha, falta que
+el propietario los ponga en marcha. Siguiente: **regalo automático**.
 
 Lo que se hace en **este** repositorio (rama `tema-horizon`): la sección "Packs" del tema (hecha) y el
 **regalo automático** (shaker gratis desde 70 €: descuento nativo + el tema añade/quita el regalo).
