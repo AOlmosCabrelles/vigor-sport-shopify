@@ -1,0 +1,40 @@
+{%- doc -%}
+  Vigor Sport Nutrition · datos del regalo automático para assets/vigor-regalo.js.
+  Se pinta una vez en el layout. El regalo se configura en el admin: Contenido → Metaobjetos →
+  Regalo (solo cuenta el primero activo). La tarea "Regalo" del repositorio de gestión crea su
+  descuento de Shopify; este snippet solo le dice a la web qué producto añadir y desde qué importe.
+  Los colores van ordenados por stock (el primero es el que se añade si el cliente no elige).
+  Sin regalo activo se pinta igual (sin producto): así el script quita regalos que se quedaron
+  en carritos de antes.
+{%- enddoc -%}
+{%- liquid
+  assign regalo = blank
+  for r in shop.metaobjects.regalo.values
+    if r.producto.value != blank and r.importe_minimo.value > 0
+      assign regalo = r
+      break
+    endif
+  endfor
+-%}
+{%- liquid
+  if regalo != blank
+    assign producto = regalo.producto.value
+    assign umbral = regalo.importe_minimo.value | times: 100 | round
+    assign variantes = producto.variants | sort: 'inventory_quantity' | reverse
+  endif
+-%}
+<script type="application/json" id="vigor-regalo-datos">
+  {
+    "nombre": {{ regalo.nombre.value | default: '' | json }},
+    "producto": {% if regalo != blank %}{{ producto.id }}{% else %}null{% endif %},
+    "umbral": {{ umbral | default: 0 }},
+    "articulos": {{ cart.item_count }},
+    "variantes": [
+      {%- for v in variantes -%}
+        {"id": {{ v.id }}, "titulo": {{ v.title | json }}, "disponible": {{ v.available }}}
+        {%- unless forloop.last %},{% endunless -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+<script type="module" src="{{ 'vigor-regalo.js' | asset_url }}"></script>

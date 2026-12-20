@@ -1,0 +1,71 @@
+{%- doc -%}
+  Vigor Sport Nutrition · regalo automático en el carrito (carrito lateral y página del carrito).
+  - Antes del mínimo: cuánto falta para el regalo.
+  - Con el regalo en el carrito: aviso y botones para elegir el color (si tiene varios).
+  El regalo se configura en el admin (Contenido → Metaobjetos → Regalo) y lo añade o quita
+  assets/vigor-regalo.js. Sin regalo activo no se pinta nada.
+{%- enddoc -%}
+{%- liquid
+  assign regalo = blank
+  for r in shop.metaobjects.regalo.values
+    if r.producto.value != blank and r.importe_minimo.value > 0
+      assign regalo = r
+      break
+    endif
+  endfor
+-%}
+{%- if regalo != blank and cart.item_count > 0 -%}
+  {%- liquid
+    assign producto = regalo.producto.value
+    assign umbral = regalo.importe_minimo.value | times: 100 | round
+    assign cuenta = 0
+    assign linea_regalo = blank
+    for item in cart.items
+      if item.product_id == producto.id
+        if item.properties._regalo != blank
+          assign linea_regalo = item
+        endif
+      else
+        assign cuenta = cuenta | plus: item.final_line_price
+      endif
+    endfor
+    assign falta = umbral | minus: cuenta
+    if falta > 0
+      assign progreso = cuenta | times: 100 | divided_by: umbral
+    else
+      assign progreso = 100
+    endif
+    assign hay_stock = false
+    for v in producto.variants
+      if v.available
+        assign hay_stock = true
+      endif
+    endfor
+  -%}
+  {%- if linea_regalo != blank or hay_stock and falta > 0 -%}
+    <div class="vigor-regalo{% if linea_regalo != blank %} vigor-regalo--conseguido{% endif %}" data-vigor-regalo role="status">
+      {%- if linea_regalo != blank -%}
+        <p class="vigor-regalo__texto">🎁 ¡<strong>{{ regalo.nombre.value }}</strong> incluido, gratis!</p>
+        {%- if producto.variants.size > 1 -%}
+          <div class="vigor-regalo__colores" role="group" aria-label="Elige {{ producto.options.first | downcase }}">
+            {%- for v in producto.variants -%}
+              <button
+                type="button"
+                class="vigor-regalo__color"
+                data-vigor-regalo-color="{{ v.id }}"
+                aria-pressed="{% if v.id == linea_regalo.variant_id %}true{% else %}false{% endif %}"
+                {% unless v.available %}disabled{% endunless %}
+              >
+                {{- v.title -}}
+                {%- unless v.available %} (agotado){% endunless -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- elsif falta > 0 -%}
+        <p class="vigor-regalo__texto">🎁 Te faltan <strong>{{ falta | money }}</strong> para llevarte <strong>{{ regalo.nombre.value | downcase }}</strong></p>
+        <div class="vigor-regalo__barra" aria-hidden="true"><span style="width: {{ progreso }}%;"></span></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
