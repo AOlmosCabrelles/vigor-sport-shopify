@@ -3,7 +3,7 @@
 Resumen del estado, las decisiones tomadas y lo aprendido. Pensado para una sesión nueva de Claude
 o para otro mantenedor: **leer esto primero**, luego el `README.md` de cada rama.
 
-*Última actualización: 14/11/2026.*
+*Última actualización: 20/12/2026.*
 
 ---
 
@@ -49,7 +49,9 @@ suplemento"**, "Tu día con Vigor", imagen y texto, calculadora de proteína, FA
 cabecera de colección (foto de fondo), página de categorías (`/collections`), **página Herramientas**
 (`templates/page.herramientas.json`, desde el 14/11/2026: cuestionario + calculadoras de proteína,
 creatina, calorías y macros, hidratación y cafeína + Tu día + dudas), pie propio con
-créditos, **barra de envío gratis en el carrito** (importe en *Configuración del tema → Vigor · Tienda*).
+créditos, **sección Packs** (`vigor-packs` + snippet `vigor-pack`, desde el 20/12/2026: lee los
+metaobjetos `pack` del admin y añade los productos sueltos al carrito; el descuento lo pone la app
+privada), **barra de envío gratis en el carrito** (importe en *Configuración del tema → Vigor · Tienda*).
 
 Archivos **originales de Horizon modificados** (revisar si se actualiza Horizon): lista en el
 README de la rama `tema-horizon`.
@@ -80,9 +82,10 @@ packs.
 
 Estado al 14/11/2026 (detalle en el `docs/CONTEXTO.md` privado): app propia, informe diario,
 lotes con fecha de consumo preferente, lote de cada pedido (sale en el albarán) y salidas manuales
-**funcionando en la tienda**. Siguiente: **packs**.
+**funcionando en la tienda**. Packs (20/12/2026): sección del tema subida y la parte privada hecha; falta que el propietario los
+ponga en marcha. Siguiente: **regalo automático**.
 
-Lo que se hace en **este** repositorio (rama `tema-horizon`): la sección "Packs" del tema y el
+Lo que se hace en **este** repositorio (rama `tema-horizon`): la sección "Packs" del tema (hecha) y el
 **regalo automático** (shaker gratis desde 70 €: descuento nativo + el tema añade/quita el regalo).
 **Nunca copiar aquí datos del repositorio privado.**
 
