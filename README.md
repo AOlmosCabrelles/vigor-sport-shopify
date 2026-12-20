@@ -32,12 +32,12 @@ Desde ese momento **funciona en las dos direcciones**:
 | **Barra de anuncios** (`sections/header-group.json`) | Barra rojo fuego con texto negro en mayúsculas y tres mensajes rotativos |
 | **Cabecera** (`sections/header-group.json`) | Dos filas: arriba, logo, buscador, cuenta y carrito (contador naranja) en blanco; abajo, barra negra con el menú centrado en mayúsculas y desplegables con imágenes de colección. En móvil, barra negra deslizable con las categorías bajo la cabecera. Se oculta al bajar y reaparece al subir. Sin selector de país/idioma
 | **Pie de página** (`sections/footer-group.json`) | Pie Vigor: franja naranja de beneficios, logo blanco, redes sociales, enlaces automáticos a las categorías, ayuda, contacto con suscripción, aviso legal de complementos, políticas y métodos de pago |
-| **Inicio** (`templates/index.json`) | Banner → franja de beneficios → categorías → *¿Cuál es tu objetivo?* (guía por objetivo con productos recomendados) → *Los más vendidos* (4 productos) → *Tu día con Vigor* (cuándo tomar cada suplemento) → *Hecho para quien entrena de verdad* → calculadora de proteína → preguntas frecuentes (7) → newsletter |
+| **Inicio** (`templates/index.json`) | Banner → franja de beneficios → categorías → *¿Cuál es tu objetivo?* (guía por objetivo con productos recomendados) → *Los más vendidos* (4 productos) → *Tu día con Vigor* (cuándo tomar cada suplemento) → *Hecho para quien entrena de verdad* → preguntas frecuentes (7; la de proteína enlaza a la calculadora de Herramientas) → newsletter |
 | **Ficha de producto** (`templates/product.json`) | Aviso de **pocas unidades** (por debajo de 10), desplegables de envío, devoluciones, pago y asesoramiento, **calculadora "¿Cuánto te dura este bote?"** (solo en Proteínas), *Combínalo con* y franja de beneficios |
 | **Páginas de colección** (`templates/collection.json`) | Cabecera visual por categoría: color propio, ilustración, ruta de navegación, contador de productos y accesos rápidos al resto de categorías. Debajo, franja de beneficios |
 | **Carrito** (`snippets/cart-summary.liquid`, `snippets/vigor-envio-gratis.liquid`) | Barra de progreso \"Te faltan X € para el envío gratis\" en el carrito lateral y en la página del carrito. Importe en *Configuración del tema → Vigor · Tienda* |
 | **Página de categorías** (`templates/list-collections.json`, ruta `/collections`) | Cabecera *Elige tu objetivo* y tarjetas grandes por categoría con su color, ilustración, número de productos, descripción y enlace; Proteínas destacada en doble alto; tarjeta *Todo el catálogo*; otras colecciones como botones. Debajo, *¿Por qué Vigor?* |
-| **Página Herramientas** (`templates/page.herramientas.json`) | Cabecera con accesos directos → cuestionario → calculadoras de proteína, creatina, calorías y macros, hidratación y cafeína → *Tu día con Vigor* → dudas frecuentes de nutrición deportiva → newsletter. Hay que crear la página en Shopify (ver abajo) |
+| **Página Herramientas** (`templates/page.herramientas.json`) | Cabecera con accesos directos → cuestionario → calculadoras de proteína, creatina, calorías y macros, hidratación y cafeína → *Tu día con Vigor* → dudas frecuentes de nutrición deportiva → newsletter. Página ya creada en la tienda (20/12/2026) |
 | **Tabla nutricional** (`assets/vigor.css`) | Las tablas de la descripción se ven como una tabla nutricional |
 
 ### Imágenes incluidas en el tema
@@ -88,7 +88,7 @@ Todas se pueden añadir, mover y editar desde el editor de temas (**Añadir secc
 2. Título: **Herramientas** (el contenido puede quedar vacío).
 3. A la derecha, en *Plantilla de tema*, elige **herramientas** → **Guardar**.
 4. Comprueba que el identificador (en *Vista previa del motor de búsqueda → Editar*) es `herramientas`:
-   así la calculadora de proteína de la página de inicio enlaza sola a esta página.
+   así funcionan los enlaces a esta página (por ejemplo, desde las preguntas frecuentes de la portada).
 5. Añádela al menú principal: **Contenido → Menús → Menú principal → Agregar elemento de menú**.
 
 Cada acceso directo de la cabecera lleva a la sección cuyo campo **Ancla** coincide

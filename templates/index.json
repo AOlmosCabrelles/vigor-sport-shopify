@@ -462,19 +462,6 @@
         "padding": 48
       }
     },
-    "vigor_calculadora": {
-      "type": "vigor-calculadora",
-      "settings": {
-        "heading": "¿Cuánta proteína necesitas?",
-        "text": "Calcula tu necesidad diaria orientativa según tu peso y tu objetivo.",
-        "proteina_por_dosis": 27,
-        "dosis_g": 30,
-        "porcentaje": 30,
-        "product_types": "Proteínas",
-        "aviso": "Cálculo orientativo. No sustituye el consejo de un profesional sanitario.",
-        "padding": 48
-      }
-    },
     "vigor_faq": {
       "type": "vigor-faq",
       "settings": {
@@ -529,7 +516,7 @@
           "type": "pregunta",
           "settings": {
             "question": "¿Cuánta proteína necesito al día?",
-            "answer": "<p>Como orientación, entre 1,6 y 2 g por kg de peso si entrenas fuerza. Usa nuestra calculadora para hacerte una idea.</p>"
+            "answer": "<p>Como orientación, entre 1,6 y 2 g por kg de peso si entrenas fuerza. Usa nuestra <a href=\"/pages/herramientas#proteina\">calculadora de proteína</a> para hacerte una idea.</p>"
           }
         }
       },
@@ -564,7 +551,6 @@
     "product_list_fa6P9H",
     "vigor_rutina",
     "vigor_imagen_texto",
-    "vigor_calculadora",
     "vigor_faq",
     "vigor_newsletter"
   ]
