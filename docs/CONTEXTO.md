@@ -85,10 +85,13 @@ Estado al 14/11/2026 (detalle en el `docs/CONTEXTO.md` privado): app propia, inf
 lotes con fecha de consumo preferente, lote de cada pedido (sale en el albarán) y salidas manuales
 **funcionando en la tienda**. Packs (20/12/2026): rehechos como productos-pack (la regla de
 descuento propia necesita Shopify Plus); **en marcha en la tienda** (pedido de prueba
-correcto). Siguiente: **regalo automático**.
+correcto). **Regalo automático** (20/12/2026): hecho, por poner en marcha en la tienda.
 
-Lo que se hace en **este** repositorio (rama `tema-horizon`): la sección "Packs" del tema (hecha) y el
-**regalo automático** (shaker gratis desde 70 €: descuento nativo + el tema añade/quita el regalo).
+Lo que se hace en **este** repositorio (rama `tema-horizon`): la sección "Packs" del tema y el
+**regalo automático** en el carrito (`snippets/vigor-regalo*.liquid` + `assets/vigor-regalo.js`: barra
+"Te faltan X €", añade o quita el shaker y botones de color). Ambos hechos. El regalo se configura en
+el admin (*Contenido → Metaobjetos → Regalo*) y su descuento lo crea la tarea Regalo del repositorio
+privado.
 **Nunca copiar aquí datos del repositorio privado.**
 
 ## 6. Pendiente (lo hace el propietario en Shopify)
