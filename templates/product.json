@@ -384,6 +384,7 @@
     "vigor_calculadora": {
       "type": "vigor-calculadora",
       "settings": {
+        "etiqueta": "",
         "heading": "¿Cuánto te dura este bote?",
         "text": "Calcula tu proteína diaria y cuántos días te durará el envase que has elegido.",
         "proteina_por_dosis": 27,
