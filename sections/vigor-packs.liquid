@@ -1,0 +1,97 @@
+{%- comment -%}
+  Vigor Sport Nutrition · Packs con descuento
+  - Los packs se crean y editan en el admin: Contenido → Metaobjetos → Pack (solo salen los activos).
+  - Con bloques "Pack" se eligen cuáles salen y en qué orden; sin bloques salen todos.
+  - "Añadir pack" mete los productos sueltos en el carrito (un solo envío del formulario, funciona
+    sin JavaScript). El descuento lo aplica Shopify en el carrito con el descuento automático
+    "Packs Vigor" (repositorio privado de gestión), solo si están todos los productos del pack.
+  - El precio que se muestra es orientativo: se recalcula al cambiar sabor o tamaño.
+{%- endcomment -%}
+{%- liquid
+  assign packs = shop.metaobjects.pack.values
+  assign hay_packs = packs.size
+  if section.blocks.size > 0
+    assign hay_packs = 0
+    for block in section.blocks
+      if block.settings.pack != blank
+        assign hay_packs = hay_packs | plus: 1
+      endif
+    endfor
+  endif
+  assign moneda = cart.currency.iso_code
+-%}
+
+<div{% if section.settings.ancla != blank %} id="{{ section.settings.ancla | handleize }}"{% endif %} class="vigor-section vigor-packs vigor-ancla" style="--vigor-pad: {{ section.settings.padding }}px;">
+  <div class="vigor-section__inner">
+    {%- if section.settings.heading != blank -%}<h2 class="vigor-section__heading h3">{{ section.settings.heading }}</h2>{%- endif -%}
+    {%- if section.settings.subheading != blank -%}<p class="vigor-section__subheading">{{ section.settings.subheading }}</p>{%- endif -%}
+
+    {%- if hay_packs == 0 -%}
+      {%- if request.design_mode -%}
+        <p class="vigor-packs__vacio">Todavía no hay packs activos. Se crean en <strong>Contenido → Metaobjetos → Pack</strong> (la tarea "Packs" crea los cinco iniciales).</p>
+      {%- endif -%}
+    {%- else -%}
+      <div class="vigor-packs__grid">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.pack != blank -%}
+              {%- render 'vigor-pack', pack: block.settings.pack, uid: forloop.index, moneda: moneda, section_id: section.id, atributos: block.shopify_attributes -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for pack in packs -%}
+            {%- render 'vigor-pack', pack: pack, uid: forloop.index, moneda: moneda, section_id: section.id -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.nota != blank -%}<p class="vigor-packs__nota">{{ section.settings.nota }}</p>{%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  // Recalcula el precio del pack al cambiar sabor o tamaño (el descuento real lo aplica el carrito).
+  (() => {
+    const raiz = document.currentScript.previousElementSibling;
+    raiz.querySelectorAll('[data-vigor-pack]').forEach((pack) => {
+      const formato = new Intl.NumberFormat(document.documentElement.lang || 'es-ES', { style: 'currency', currency: pack.dataset.moneda || 'EUR' });
+      const pct = Number(pack.dataset.porcentaje) || 0;
+      const pintar = () => {
+        let total = 0;
+        pack.querySelectorAll('select.vigor-pack__variante').forEach((s) => { total += Number(s.selectedOptions[0]?.dataset.precio || 0); });
+        pack.querySelectorAll('input[data-precio]').forEach((i) => { total += Number(i.dataset.precio || 0); });
+        const ahorro = Math.round((total * pct) / 100);
+        pack.querySelector('[data-antes]').textContent = formato.format(total / 100);
+        pack.querySelector('[data-ahora]').textContent = formato.format((total - ahorro) / 100);
+        pack.querySelector('[data-ahorro]').textContent = formato.format(ahorro / 100);
+      };
+      pack.addEventListener('change', pintar);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Vigor · Packs",
+  "tag": "section",
+  "class": "vigor-packs-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Packs con descuento" },
+    { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "Llévate los tres y ahorra. Elige el sabor o tamaño de cada producto." },
+    { "type": "text", "id": "nota", "label": "Nota al pie", "default": "El descuento se aplica solo en el carrito cuando están todos los productos del pack." },
+    { "type": "text", "id": "ancla", "label": "Ancla", "default": "packs", "info": "Para enlazar a esta sección (#packs)." },
+    { "type": "range", "id": "padding", "label": "Espaciado vertical", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "pack",
+      "name": "Pack",
+      "settings": [
+        { "type": "paragraph", "content": "Sin bloques salen todos los packs activos. Añade bloques para elegir cuáles y en qué orden." },
+        { "type": "metaobject", "id": "pack", "label": "Pack", "metaobject_type": "pack" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Vigor · Packs" }]
+}
+{% endschema %}

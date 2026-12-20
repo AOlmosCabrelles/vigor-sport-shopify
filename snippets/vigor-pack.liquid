@@ -1,0 +1,69 @@
+{%- comment -%}
+  Tarjeta de un pack (la usa sections/vigor-packs.liquid).
+  Parámetros: pack (metaobjeto "pack"), uid (número único en la sección), moneda, section_id,
+  atributos (opcional: block.shopify_attributes para el editor de temas).
+{%- endcomment -%}
+{%- liquid
+  assign porcentaje = pack.descuento.value | default: 10
+  assign productos = pack.productos.value
+  assign total = 0
+  assign disponible = true
+  for p in productos
+    if p.selected_or_first_available_variant.available
+      assign total = total | plus: p.selected_or_first_available_variant.price
+    else
+      assign disponible = false
+    endif
+  endfor
+  assign ahorro = total | times: porcentaje | divided_by: 100
+  assign precio_pack = total | minus: ahorro
+-%}
+<article class="vigor-pack" {{ atributos }} data-vigor-pack data-porcentaje="{{ porcentaje }}" data-moneda="{{ moneda }}">
+  <span class="vigor-pack__sello">−{{ porcentaje }} %</span>
+  <h3 class="vigor-pack__titulo">Pack {{ pack.nombre.value }}</h3>
+  {%- if pack.descripcion.value != blank -%}<p class="vigor-pack__texto">{{ pack.descripcion.value }}</p>{%- endif -%}
+
+  <form method="post" action="{{ routes.cart_add_url }}" class="vigor-pack__form">
+    <ul class="vigor-pack__productos">
+      {%- for p in productos -%}
+        {%- assign i = forloop.index0 -%}
+        <li class="vigor-pack__producto">
+          <a href="{{ p.url }}" class="vigor-pack__imagen">
+            {%- if p.featured_image -%}
+              {{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 80, alt: p.title }}
+            {%- endif -%}
+          </a>
+          <div class="vigor-pack__detalle">
+            <a href="{{ p.url }}" class="vigor-pack__nombre">{{ p.title }}</a>
+            {%- if p.has_only_default_variant -%}
+              <input type="hidden" name="items[{{ i }}][id]" value="{{ p.selected_or_first_available_variant.id }}" data-precio="{{ p.selected_or_first_available_variant.price }}">
+              <span class="vigor-pack__precio-uno">{{ p.selected_or_first_available_variant.price | money }}</span>
+            {%- else -%}
+              <label class="visually-hidden" for="pack-{{ section_id }}-{{ uid }}-{{ i }}">Sabor o tamaño de {{ p.title }}</label>
+              <select id="pack-{{ section_id }}-{{ uid }}-{{ i }}" name="items[{{ i }}][id]" class="vigor-pack__variante">
+                {%- for v in p.variants -%}
+                  <option value="{{ v.id }}" data-precio="{{ v.price }}"{% if v.id == p.selected_or_first_available_variant.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
+                    {{ v.title }} · {{ v.price | money }}{% unless v.available %} (agotado){% endunless %}
+                  </option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+            <input type="hidden" name="items[{{ i }}][quantity]" value="1">
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="vigor-pack__precios" aria-live="polite">
+      <s class="vigor-pack__antes" data-antes>{{ total | money }}</s>
+      <strong class="vigor-pack__ahora" data-ahora>{{ precio_pack | money }}</strong>
+      <span class="vigor-pack__ahorro">Ahorras <span data-ahorro>{{ ahorro | money }}</span></span>
+    </div>
+
+    {%- if disponible -%}
+      <button type="submit" class="vigor-boton vigor-boton--primario vigor-pack__boton">Añadir pack</button>
+    {%- else -%}
+      <button type="button" class="vigor-boton vigor-boton--secundario vigor-pack__boton" disabled>Agotado ahora</button>
+    {%- endif -%}
+  </form>
+</article>

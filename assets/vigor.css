@@ -379,3 +379,28 @@ html:has(.vigor-tools-hero) { scroll-behavior: smooth; }
 .vigor-calc__campos input, .vigor-calc__campos select { width: 100%; max-width: 100%; }
 @media (max-width: 749px) { .vigor-calc { padding: 20px; } }
 .vigor-calc__cifra small { font-size: 0.6em; text-transform: none; }
+
+/* ---------- Packs con descuento (sections/vigor-packs.liquid, snippets/vigor-pack.liquid) ---------- */
+.vigor-packs__grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.vigor-pack { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 24px 24px; border-radius: 4px; background: var(--vigor-suave); border: 1px solid var(--vigor-borde); border-top: 6px solid var(--vigor-acento); }
+.vigor-pack__sello { position: absolute; top: -14px; right: 16px; padding: 6px 12px; font-family: var(--vigor-display); font-size: 1.1rem; letter-spacing: 0.04em; color: #0B0B0B; background: var(--vigor-acento); transform: skewX(-10deg); }
+.vigor-pack__titulo { margin: 0; font-size: 1.5rem; text-transform: uppercase; }
+.vigor-pack__texto { margin: 0; opacity: 0.8; }
+.vigor-pack__form { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.vigor-pack__productos { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.vigor-pack__producto { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 8px; border-radius: 4px; background: var(--vigor-fondo); }
+.vigor-pack__producto + .vigor-pack__producto { position: relative; }
+.vigor-pack__producto + .vigor-pack__producto::before { content: "+"; position: absolute; top: -15px; left: 34px; transform: translateX(-50%); font-weight: 800; color: var(--vigor-acento); }
+.vigor-pack__imagen img { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.vigor-pack__detalle { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vigor-pack__nombre { font-weight: 700; color: inherit; text-decoration: none; }
+.vigor-pack__nombre:hover { color: var(--vigor-acento); }
+.vigor-pack__variante { width: 100%; padding: 8px 10px; font: inherit; font-size: 0.9rem; color: var(--vigor-texto); background: var(--vigor-suave); border: 1px solid var(--vigor-borde); border-radius: 4px; }
+.vigor-pack__precio-uno { font-size: 0.9rem; opacity: 0.8; }
+.vigor-pack__precios { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: auto; }
+.vigor-pack__antes { opacity: 0.6; }
+.vigor-pack__ahora { font-family: var(--vigor-display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--vigor-acento); }
+.vigor-pack__ahorro { width: 100%; font-size: 0.9rem; font-weight: 700; }
+.vigor-pack__boton { width: 100%; border: 0; cursor: pointer; }
+.vigor-pack__boton[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.vigor-packs__nota, .vigor-packs__vacio { margin: 24px auto 0; text-align: center; max-width: 60ch; font-size: 0.9rem; opacity: 0.75; }

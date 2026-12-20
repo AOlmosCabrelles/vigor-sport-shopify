@@ -32,7 +32,7 @@ Desde ese momento **funciona en las dos direcciones**:
 | **Barra de anuncios** (`sections/header-group.json`) | Barra rojo fuego con texto negro en mayúsculas y tres mensajes rotativos |
 | **Cabecera** (`sections/header-group.json`) | Dos filas: arriba, logo, buscador, cuenta y carrito (contador naranja) en blanco; abajo, barra negra con el menú centrado en mayúsculas y desplegables con imágenes de colección. En móvil, barra negra deslizable con las categorías bajo la cabecera. Se oculta al bajar y reaparece al subir. Sin selector de país/idioma
 | **Pie de página** (`sections/footer-group.json`) | Pie Vigor: franja naranja de beneficios, logo blanco, redes sociales, enlaces automáticos a las categorías, ayuda, contacto con suscripción, aviso legal de complementos, políticas y métodos de pago |
-| **Inicio** (`templates/index.json`) | Banner → franja de beneficios → categorías → *¿Cuál es tu objetivo?* (guía por objetivo con productos recomendados) → *Los más vendidos* (4 productos) → *Tu día con Vigor* (cuándo tomar cada suplemento) → *Hecho para quien entrena de verdad* → preguntas frecuentes (7; la de proteína enlaza a la calculadora de Herramientas) → newsletter |
+| **Inicio** (`templates/index.json`) | Banner → franja de beneficios → categorías → *¿Cuál es tu objetivo?* (guía por objetivo con productos recomendados) → *Los más vendidos* (4 productos) → **Packs con descuento** → *Tu día con Vigor* (cuándo tomar cada suplemento) → *Hecho para quien entrena de verdad* → preguntas frecuentes (7; la de proteína enlaza a la calculadora de Herramientas) → newsletter |
 | **Ficha de producto** (`templates/product.json`) | Aviso de **pocas unidades** (por debajo de 10), desplegables de envío, devoluciones, pago y asesoramiento, **calculadora "¿Cuánto te dura este bote?"** (solo en Proteínas), *Combínalo con* y franja de beneficios |
 | **Páginas de colección** (`templates/collection.json`) | Cabecera visual por categoría: color propio, ilustración, ruta de navegación, contador de productos y accesos rápidos al resto de categorías. Debajo, franja de beneficios |
 | **Carrito** (`snippets/cart-summary.liquid`, `snippets/vigor-envio-gratis.liquid`) | Barra de progreso \"Te faltan X € para el envío gratis\" en el carrito lateral y en la página del carrito. Importe en *Configuración del tema → Vigor · Tienda* |
@@ -81,6 +81,7 @@ Todas se pueden añadir, mover y editar desde el editor de temas (**Añadir secc
 | Vigor · FAQ | `sections/vigor-faq.liquid` (incluye datos estructurados para Google) |
 | Vigor · Herramientas | `sections/vigor-herramientas.liquid` (cabecera de la página Herramientas con accesos directos a cada herramienta) |
 | Vigor · Más calculadoras | `sections/vigor-calculadoras.liquid` (una calculadora a elegir: creatina, calorías y macros, hidratación o cafeína) |
+| Vigor · Packs | `sections/vigor-packs.liquid` + `snippets/vigor-pack.liquid` (packs del admin, *Contenido → Metaobjetos → Pack*; botón "Añadir pack" que mete los productos sueltos en el carrito. El −10 % lo aplica el descuento automático "Packs Vigor" de la app propia) |
 
 ### Página "Herramientas" (crearla una sola vez)
 
