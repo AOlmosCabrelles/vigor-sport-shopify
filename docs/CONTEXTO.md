@@ -103,7 +103,7 @@ Lo que se hace en **este** repositorio (rama `tema-horizon`): la sección "Packs
       un albarán): el cliente ve, por ejemplo, *"Mezclador Vigor 700 ml"* en vez de *Shaker* y
       *"Proteína de suero concentrada"* en vez de *Whey Protein Concentrada*. Se corrigen en
       *Configuración → Idiomas → Español → Gestionar* (o en la app Translate & Adapt)
-- [ ] **Crear la página "Herramientas"** (*Contenido → Páginas*, plantilla `herramientas`, identificador
+- [x] **Crear la página "Herramientas"** (hecho, 20/12/2026) (*Contenido → Páginas*, plantilla `herramientas`, identificador
       `herramientas`) y añadirla al menú principal. Pasos en el README de `tema-horizon`
 - [ ] Ajustar el email de contacto del pie (ahora `hola@vigorsport.example`) y redes sociales
 
