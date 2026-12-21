@@ -32,13 +32,15 @@ Desde ese momento **funciona en las dos direcciones**:
 | **Barra de anuncios** (`sections/header-group.json`) | Barra rojo fuego con texto negro en mayúsculas y tres mensajes rotativos |
 | **Cabecera** (`sections/header-group.json`) | Dos filas: arriba, logo, buscador, cuenta y carrito (contador naranja) en blanco; abajo, barra negra con el menú centrado en mayúsculas y desplegables con imágenes de colección. En móvil, barra negra deslizable con las categorías bajo la cabecera. Se oculta al bajar y reaparece al subir. Sin selector de país/idioma
 | **Pie de página** (`sections/footer-group.json`) | Pie Vigor: franja naranja de beneficios, logo blanco, redes sociales, enlaces automáticos a las categorías, ayuda, contacto con suscripción, aviso legal de complementos, políticas y métodos de pago |
-| **Inicio** (`templates/index.json`) | Banner → franja de beneficios → categorías → *¿Cuál es tu objetivo?* (guía por objetivo con productos recomendados) → *Los más vendidos* (4 productos) → **Packs con descuento** (solo cuando existen los productos-pack) → *Tu día con Vigor* (cuándo tomar cada suplemento) → *Hecho para quien entrena de verdad* → preguntas frecuentes (7; la de proteína enlaza a la calculadora de Herramientas) → newsletter |
-| **Ficha de producto** (`templates/product.json`) | Aviso de **pocas unidades** (por debajo de 10), desplegables de envío, devoluciones, pago y asesoramiento, **calculadora "¿Cuánto te dura este bote?"** (solo en Proteínas), *Combínalo con* y franja de beneficios |
+| **Inicio** (`templates/index.json`) | Banner → franja de beneficios → categorías → *¿Cuál es tu objetivo?* (guía por objetivo con productos recomendados) → *Los más vendidos* (4 productos) → *Tu día con Vigor* (cuándo tomar cada suplemento) → *Hecho para quien entrena de verdad* → preguntas frecuentes (7; la de proteína enlaza a la calculadora de Herramientas) → newsletter |
+| **Packs con descuento** (`templates/index.json`, `sections/vigor-packs.liquid`) | En la portada, después de *Los más vendidos*; solo se ve cuando existen los productos-pack | <!-- vigor:linea packs -->
+| **Ficha de producto** (`templates/product.json`) | Aviso de **pocas unidades** (por debajo de 10), desplegables de envío, devoluciones, pago y asesoramiento, *Combínalo con* y franja de beneficios |
+| **Calculadora en la ficha** (`templates/product.json`) | *¿Cuánto te dura este bote?*, solo en Proteínas | <!-- vigor:linea herramientas -->
 | **Páginas de colección** (`templates/collection.json`) | Cabecera visual por categoría: color propio, ilustración, ruta de navegación, contador de productos y accesos rápidos al resto de categorías. Debajo, franja de beneficios |
-| **Carrito** (`snippets/cart-summary.liquid`, `snippets/vigor-envio-gratis.liquid`) | Barra de progreso \"Te faltan X € para el envío gratis\" en el carrito lateral y en la página del carrito. Importe en *Configuración del tema → Vigor · Tienda* |
-| **Regalo automático** (`snippets/vigor-regalo.liquid`, `snippets/vigor-regalo-datos.liquid`, `assets/vigor-regalo.js`, línea del regalo en `snippets/cart-products.liquid`) | El regalo del admin (*Contenido → Metaobjetos → Regalo*: el shaker desde 70 €). Barra \"Te faltan X € para llevarte…\"; al llegar, el script añade una unidad (propiedad oculta `_regalo`) y la quita si el carrito baja. El cliente elige el color con botones; la línea del regalo no tiene cantidad ni papelera. El descuento lo crea la tarea Regalo del repositorio de gestión; si el regalo no sale a 0 €, el script lo quita |
+| **Carrito** (`snippets/cart-summary.liquid`, `snippets/vigor-envio-gratis.liquid`) | Barra de progreso \"Te faltan X € para el envío gratis\" en el carrito lateral y en la página del carrito. Importe en *Configuración del tema → Vigor · Tienda* | <!-- vigor:linea envio-gratis -->
+| **Regalo automático** (`snippets/vigor-regalo.liquid`, `snippets/vigor-regalo-datos.liquid`, `assets/vigor-regalo.js`, línea del regalo en `snippets/cart-products.liquid`) | El regalo del admin (*Contenido → Metaobjetos → Regalo*: el shaker desde 70 €). Barra \"Te faltan X € para llevarte…\"; al llegar, el script añade una unidad (propiedad oculta `_regalo`) y la quita si el carrito baja. El cliente elige el color con botones; la línea del regalo no tiene cantidad ni papelera. El descuento lo crea la tarea Regalo del repositorio de gestión; si el regalo no sale a 0 €, el script lo quita | <!-- vigor:linea regalo -->
 | **Página de categorías** (`templates/list-collections.json`, ruta `/collections`) | Cabecera *Elige tu objetivo* y tarjetas grandes por categoría con su color, ilustración, número de productos, descripción y enlace; Proteínas destacada en doble alto; tarjeta *Todo el catálogo*; otras colecciones como botones. Debajo, *¿Por qué Vigor?* |
-| **Página Herramientas** (`templates/page.herramientas.json`) | Cabecera con accesos directos → cuestionario → calculadoras de proteína, creatina, calorías y macros, hidratación y cafeína → *Tu día con Vigor* → dudas frecuentes de nutrición deportiva → newsletter. Página ya creada en la tienda (20/12/2026) |
+| **Página Herramientas** (`templates/page.herramientas.json`) | Cabecera con accesos directos → cuestionario → calculadoras de proteína, creatina, calorías y macros, hidratación y cafeína → *Tu día con Vigor* → dudas frecuentes de nutrición deportiva → newsletter. Página ya creada en la tienda (20/12/2026) | <!-- vigor:linea herramientas -->
 | **Tabla nutricional** (`assets/vigor.css`) | Las tablas de la descripción se ven como una tabla nutricional |
 
 ### Imágenes incluidas en el tema
@@ -78,12 +80,13 @@ Todas se pueden añadir, mover y editar desde el editor de temas (**Añadir secc
 | Vigor · Tu día | `sections/vigor-rutina.liquid` |
 | Vigor · Beneficios | `sections/vigor-beneficios.liquid` |
 | Vigor · Categorías | `sections/vigor-categorias.liquid` |
-| Vigor · Calculadora | `sections/vigor-calculadora.liquid` |
+| Vigor · Calculadora | `sections/vigor-calculadora.liquid` | <!-- vigor:linea herramientas -->
 | Vigor · FAQ | `sections/vigor-faq.liquid` (incluye datos estructurados para Google) |
-| Vigor · Herramientas | `sections/vigor-herramientas.liquid` (cabecera de la página Herramientas con accesos directos a cada herramienta) |
-| Vigor · Más calculadoras | `sections/vigor-calculadoras.liquid` (una calculadora a elegir: creatina, calorías y macros, hidratación o cafeína) |
-| Vigor · Packs | `sections/vigor-packs.liquid` + `snippets/vigor-pack.liquid` (packs del admin, *Contenido → Metaobjetos → Pack*. Cada pack es un producto "Pack …" con el −10 % ya aplicado, que crea la tarea Packs del repositorio de gestión; "Añadir pack" mete en el carrito la combinación de sabores elegida. Sin productos-pack la sección no se ve) |
+| Vigor · Herramientas | `sections/vigor-herramientas.liquid` (cabecera de la página Herramientas con accesos directos a cada herramienta) | <!-- vigor:linea herramientas -->
+| Vigor · Más calculadoras | `sections/vigor-calculadoras.liquid` (una calculadora a elegir: creatina, calorías y macros, hidratación o cafeína) | <!-- vigor:linea herramientas -->
+| Vigor · Packs | `sections/vigor-packs.liquid` + `snippets/vigor-pack.liquid` (packs del admin, *Contenido → Metaobjetos → Pack*. Cada pack es un producto "Pack …" con el −10 % ya aplicado, que crea la tarea Packs del repositorio de gestión; "Añadir pack" mete en el carrito la combinación de sabores elegida. Sin productos-pack la sección no se ve) | <!-- vigor:linea packs -->
 
+<!-- vigor:inicio herramientas -->
 ### Página "Herramientas" (crearla una sola vez)
 
 1. Admin de Shopify → **Contenido → Páginas → Agregar página**.
@@ -96,6 +99,7 @@ Todas se pueden añadir, mover y editar desde el editor de temas (**Añadir secc
 Cada acceso directo de la cabecera lleva a la sección cuyo campo **Ancla** coincide
 (`proteina`, `creatina`, `calorias`, `hidratacion`, `cafeina`, `tu-dia`; el cuestionario es
 `encuentra-tu-suplemento` y las dudas, `preguntas-frecuentes`).
+<!-- vigor:fin herramientas -->
 | Vigor · Newsletter | `sections/vigor-newsletter.liquid` |
 
 Los estilos están en `assets/vigor.css` y se cargan desde `snippets/vigor-variables.liquid`.
@@ -108,16 +112,19 @@ Casi todo lo propio está en archivos `vigor-*`. Estos son los únicos archivos 
 |---|---|
 | `layout/theme.liquid` | Carga `vigor-variables` y favicon de ejemplo |
 | `blocks/_header-logo.liquid` | Logo de ejemplo si no se ha subido uno |
-| `snippets/cart-summary.liquid` | Una línea: barra de envío gratis |
-| `config/settings_schema.json` | Grupo nuevo *Vigor · Tienda* (envío gratis) |
+| `layout/theme.liquid` | Datos y script del regalo automático | <!-- vigor:linea regalo -->
+| `snippets/cart-summary.liquid` | Barra de envío gratis | <!-- vigor:linea envio-gratis -->
+| `snippets/cart-summary.liquid` | Aviso y botones de color del regalo | <!-- vigor:linea regalo -->
+| `snippets/cart-products.liquid` | La línea del regalo no se puede cambiar ni quitar | <!-- vigor:linea regalo -->
+| `config/settings_schema.json` | Grupo nuevo *Vigor · Tienda* (envío gratis) | <!-- vigor:linea envio-gratis -->
 | `config/settings_data.json`, `templates/*.json`, `sections/*-group.json` | Ajustes y secciones de la tienda |
 
 ## Qué tienes que hacer tú en la tienda
 
 El tema usa contenido que vive en la tienda, no en el tema:
 
-- **Productos:** importa `tienda/csv/productos-vigor.csv` (rama `main`). La calculadora usa el
-  **peso de la variante** (1 kg, 2 kg) para calcular cuántos días dura el envase.
+- **Productos:** importa `tienda/csv/productos-vigor.csv` (rama `main`).
+- **Peso de cada variante** (1 kg, 2 kg): la calculadora lo usa para saber cuántos días dura el envase. <!-- vigor:linea herramientas -->
 - **Colecciones** con estos identificadores (*handles*): `proteinas`, `rendimiento`,
   `recuperacion`, `salud`, `snacks` y `accesorios`. Shopify los crea solos si las colecciones se llaman
   *Proteínas*, *Rendimiento*, *Accesorios*... Si usas otros nombres, elígelas en la sección *Vigor · Categorías*.

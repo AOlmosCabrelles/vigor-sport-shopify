@@ -7,9 +7,12 @@
 
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
-{% # Vigor: barra de envío gratis y regalo automático # %}
+{% # vigor:inicio envio-gratis · barra de envío gratis # %}
 {% render 'vigor-envio-gratis' %}
+{% # vigor:fin envio-gratis # %}
+{% # vigor:inicio regalo · aviso y botones de color del regalo # %}
 {% render 'vigor-regalo' %}
+{% # vigor:fin regalo # %}
 
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}

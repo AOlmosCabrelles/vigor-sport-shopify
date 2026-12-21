@@ -346,10 +346,11 @@
                   {% assign can_update_quantity = item.instructions.can_update_quantity
                     | default: true, allow_false: true
                   %}
-                  {% # Vigor: el regalo automático no se puede cambiar de cantidad ni quitar (lo gestiona vigor-regalo.js) # %}
+                  {% # vigor:inicio regalo · el regalo no se puede cambiar de cantidad ni quitar (lo gestiona vigor-regalo.js) # %}
                   {%- if item.properties._regalo != blank -%}
                     <span class="vigor-regalo__etiqueta">🎁 Regalo</span>
                   {%- else -%}
+                  {% # vigor:fin regalo # %}
                   <div class="cart-items__quantity-controls">
                     {% render 'volume-pricing-info',
                       variant: item.variant,
@@ -380,7 +381,9 @@
                       <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
                     </button>
                   </div>
+                  {% # vigor:inicio regalo · cierre del if de arriba # %}
                   {%- endif -%}
+                  {% # vigor:fin regalo # %}
                 </td>
                 <td
                   class="cart-items__error hidden"

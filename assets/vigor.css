@@ -34,6 +34,7 @@
 .vigor-categoria__cta { font-size: 0.85rem; opacity: 0.9; }
 .vigor-categoria--sin-imagen { background: linear-gradient(135deg, var(--vigor-acento), #111); }
 
+/* vigor:inicio herramientas */
 /* --- Calculadora de proteína --- */
 .vigor-calc { border-radius: 4px; border: 1px solid var(--vigor-borde); padding: 32px; background: var(--vigor-suave, #f4f1ec); display: grid; gap: 24px; grid-template-columns: 1fr; }
 @media (min-width: 750px) { .vigor-calc { grid-template-columns: 1fr 1fr; align-items: center; } }
@@ -45,6 +46,7 @@
 .vigor-calc__cifra { display: block; font-size: 3rem; font-weight: 800; line-height: 1; color: var(--vigor-acento); }
 .vigor-calc__detalle { margin: 12px 0 0; }
 .vigor-calc__aviso { margin: 12px 0 0; font-size: 0.75rem; opacity: 0.65; }
+/* vigor:fin herramientas */
 
 /* --- Preguntas frecuentes --- */
 .vigor-faq__lista { max-width: 800px; margin-inline: auto; }
@@ -282,8 +284,10 @@
 .product-card:hover { transform: translateY(-4px); }
 .text-block table tr:first-child td { color: var(--vigor-texto); }
 
+/* vigor:inicio herramientas */
 /* Calculadora: cifra enorme con brillo */
 .vigor-calc__cifra { font-size: 4.5rem; text-shadow: 0 0 36px color-mix(in srgb, var(--vigor-acento) 50%, transparent); }
+/* vigor:fin herramientas */
 @media (min-width: 750px) {
   .vigor-hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgb(11 11 11 / 0.92) 0%, rgb(11 11 11 / 0.6) 35%, transparent 60%); }
 }
@@ -300,6 +304,7 @@
 .vigor-footer__creditos-lista ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .vigor-footer__creditos-lista a { text-decoration: underline; }
 
+/* vigor:inicio envio-gratis */
 /* --- Barra de envío gratis (carrito) --- */
 .vigor-envio { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--vigor-borde, #2a2a2a); border-radius: 4px; background: var(--vigor-suave, #161616); }
 .vigor-envio__texto { margin: 0 0 8px; font-size: 0.9rem; }
@@ -308,6 +313,7 @@
 .vigor-envio__barra span { display: block; height: 100%; background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.18) 0 6px, transparent 6px 12px), var(--vigor-acento); transition: width 0.5s ease; }
 .vigor-envio--conseguido { border-color: var(--vigor-acento); }
 .vigor-envio--conseguido .vigor-envio__barra span { box-shadow: 0 0 16px var(--vigor-acento); }
+/* vigor:fin envio-gratis */
 
 /* --- Cuestionario "Encuentra tu suplemento" --- */
 .vigor-quiz__caja { max-width: 900px; margin-inline: auto; padding: 32px; border: 1px solid var(--vigor-borde); border-radius: 4px; background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--vigor-acento) 18%, transparent) 0%, transparent 45%), var(--vigor-suave); }
@@ -343,8 +349,11 @@
 .header .menu-list--mobile li { padding-block: 14px; }
 .header .menu-list--mobile a { font-family: var(--menu-top-level-font-family, var(--font-heading--family)); font-size: 1.05rem; text-transform: var(--menu-top-level-font-case, uppercase); letter-spacing: 0.04em; }
 
-/* --- Página "Herramientas" (calculadoras y guías) --- */
+/* Anclas: dejan sitio a la cabecera fija al saltar a #seccion */
 .vigor-ancla { scroll-margin-top: 110px; }
+
+/* vigor:inicio herramientas */
+/* --- Página "Herramientas" (calculadoras y guías) --- */
 html:has(.vigor-tools-hero) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.vigor-tools-hero) { scroll-behavior: auto; } }
 .vigor-cats-hero.vigor-tools-hero { padding-block: 48px 72px; }
@@ -379,7 +388,9 @@ html:has(.vigor-tools-hero) { scroll-behavior: smooth; }
 .vigor-calc__campos input, .vigor-calc__campos select { width: 100%; max-width: 100%; }
 @media (max-width: 749px) { .vigor-calc { padding: 20px; } }
 .vigor-calc__cifra small { font-size: 0.6em; text-transform: none; }
+/* vigor:fin herramientas */
 
+/* vigor:inicio packs */
 /* ---------- Packs con descuento (sections/vigor-packs.liquid, snippets/vigor-pack.liquid) ---------- */
 .vigor-packs__grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .vigor-pack { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 24px 24px; border-radius: 4px; background: var(--vigor-suave); border: 1px solid var(--vigor-borde); border-top: 6px solid var(--vigor-acento); }
@@ -406,7 +417,9 @@ html:has(.vigor-tools-hero) { scroll-behavior: smooth; }
 .vigor-pack__boton { width: 100%; border: 0; cursor: pointer; }
 .vigor-pack__boton[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
 .vigor-packs__nota, .vigor-packs__vacio { margin: 24px auto 0; text-align: center; max-width: 60ch; font-size: 0.9rem; opacity: 0.75; }
+/* vigor:fin packs */
 
+/* vigor:inicio regalo */
 /* --- Regalo automático en el carrito (snippet vigor-regalo, assets/vigor-regalo.js) --- */
 .vigor-regalo { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--vigor-borde, #2a2a2a); border-radius: 4px; background: var(--vigor-suave, #161616); }
 .vigor-regalo__texto { margin: 0 0 8px; font-size: 0.9rem; }
@@ -421,3 +434,4 @@ html:has(.vigor-tools-hero) { scroll-behavior: smooth; }
 .vigor-regalo__color:disabled { opacity: 0.45; cursor: not-allowed; }
 .vigor-regalo.is-cambiando .vigor-regalo__colores { opacity: 0.5; pointer-events: none; }
 .vigor-regalo__etiqueta { display: inline-block; padding: 4px 10px; font-size: 0.8rem; font-weight: 800; color: var(--vigor-acento); border: 1px solid var(--vigor-acento); border-radius: 4px; white-space: nowrap; }
+/* vigor:fin regalo */
