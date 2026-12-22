@@ -78,7 +78,7 @@ $(echo "$conflictos" | sed 's/^/- `/; s/$/`/')
 
 Para cada uno: en **Files changed**, menú **⋯ → Edit file**. Busca \`<<<<<<< ours\`. Entre esa marca y \`=======\` está **lo tuyo**; entre \`=======\` y \`>>>>>>> theirs\`, **lo del paquete**. Deja lo correcto, borra las tres marcas y guarda (**Commit changes** en esta misma rama).
 
-Cuando no quede ninguna marca, la comprobación «Aplicar paquete / sin-marcas» se pone en verde. No la aceptes antes."
+Al guardar, se lanza la comprobación «Comprobar paquete / sin-marcas»: cuando no quede ninguna marca se pone en verde. No la aceptes antes."
   elif [ "$pruebas" = fallan ]; then
     cuerpo="El paquete entra sin conflictos, pero **las pruebas fallan** con él. Avísanos antes de aceptarla.
 

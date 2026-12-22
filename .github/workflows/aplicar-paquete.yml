@@ -6,12 +6,12 @@ name: Aplicar paquete
 #   - Tareas: si entra limpio y las pruebas pasan, queda guardado.
 #   - Tema: siempre como propuesta (pull request), para verlo antes de que llegue a la tienda.
 #   - Si choca con algo que cambiaste: propuesta con las líneas a revisar marcadas.
+# Las marcas de conflicto de las propuestas las revisa comprobar-paquete.yml.
 # Igual en el repositorio de tareas y en el del tema.
 on:
   push:
     branches: [main]
     paths: ["paquetes/*.patch"]
-  pull_request:
 
 permissions:
   contents: write
@@ -19,7 +19,6 @@ permissions:
 
 jobs:
   aplicar:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,16 +32,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/aplicar-paquete.sh
 
-  # En las propuestas: no aceptar mientras queden marcas de conflicto
-  sin-marcas:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Buscar marcas de conflicto
-        run: |
-          if git grep -nE '^(<<<<<<<|>>>>>>>)( |$)'; then
-            echo "::error::Quedan marcas de conflicto (arriba, archivo y línea): resuélvelas antes de aceptar la propuesta"
-            exit 1
-          fi
-          echo "Sin marcas de conflicto"

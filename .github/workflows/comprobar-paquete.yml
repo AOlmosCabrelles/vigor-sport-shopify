@@ -1,0 +1,27 @@
+name: Comprobar paquete
+
+# En las ramas de los paquetes (paquete-<nombre>, las crea «Aplicar paquete»): cada vez que
+# guardas un cambio, comprueba que no quedan marcas de conflicto. El resultado sale en la
+# propuesta (pull request): no la aceptes hasta que esté en verde.
+# Va con «push» y no con «pull_request» porque la propuesta la abre el bot de GitHub, y GitHub
+# pide aprobación para lo que lanza un bot.
+# Igual en el repositorio de tareas y en el del tema.
+on:
+  push:
+    branches: ["paquete-**"]
+
+permissions:
+  contents: read
+
+jobs:
+  sin-marcas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar marcas de conflicto
+        run: |
+          if git grep -nE '^(<<<<<<<|>>>>>>>)( |$)'; then
+            echo "::error::Quedan marcas de conflicto (arriba, archivo y línea): resuélvelas antes de aceptar la propuesta"
+            exit 1
+          fi
+          echo "Sin marcas de conflicto"
